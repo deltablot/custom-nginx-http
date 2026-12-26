@@ -1,7 +1,7 @@
 # This builds an http only nginx, with no extra modules, and no openssl
-FROM alpine:3.24 AS nginx-builder
+FROM alpine:3.25 AS nginx-builder
 
-ENV NGINX_VERSION=1.30.4
+ENV NGINX_VERSION=1.30.9
 # releases can be signed by any key on this page https://nginx.org/en/pgp_keys.html
 # so this might need to be updated for a new release
 # available keys: mdounin, maxim, sb, thresh
@@ -108,7 +108,7 @@ RUN ./configure \
 USER root
 RUN make install
 
-FROM alpine:3.24
+FROM alpine:3.25
 COPY --from=nginx-builder /usr/sbin/nginx /usr/sbin/nginx
 COPY --from=nginx-builder /etc/nginx/mime.types /etc/nginx/mime.types
 COPY --from=nginx-builder /etc/nginx/fastcgi.conf /etc/nginx/fastcgi.conf
